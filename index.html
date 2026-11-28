@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Seat Plan Minecraft</h1>
+<p id="seat1"></p>
+<p id="seat2"></p>
+<p id="seat3"></p>
+
+<script>
+const students = [
+  {
+    name: "Taro",
+    frequency: "13",
+    seat: null
+  },
+  {
+    name: "Yuki",
+    frequency: "24",
+    seat: null
+  },
+  {
+    name: "Hana",
+    frequency: "every",
+    seat: null
+  },
+  {
+    name: "Ken",
+    frequency: "13",
+    seat: null
+  },
+  {
+    name: "Mika",
+    frequency: "24",
+    seat: null
+  },
+  {
+    name: "Ren",
+    frequency: "every",
+    seat: null
+  }
+];
+
+// 1. Empty arrays
+let listOne = [];
+let listTwo = [];
+let listThree = [];
+
+// 2. Process students
+for (let i = 0; i < students.length; i++) {
+  let student = students[i];
+  if (student.frequency === "13") {
+  	student.seat = 1;
+    listOne.push(student);
+  } else if (student.frequency === "24") {
+    student.seat = 2;
+    listTwo.push(student);
+  } else if (student.frequency === "every") {
+    student.seat = 3;
+    listThree.push(student);
+  }
+}
+
+
+
+// 3. Display listOne
+let textOne = "";
+
+for (let i = 0; i < listOne.length; i++) {
+  let student = listOne[i];
+
+  textOne += ${student.name} - ${student.frequency} - ${student.seat}<br>;
+}
+
+document.getElementById("seat1").innerHTML = textOne;
+
+
+// 4. Display listTwo
+let textTwo = "";
+
+for (let i = 0; i < listTwo.length; i++) {
+  let student = listTwo[i];
+
+  textTwo += ${student.name} - ${student.frequency} - ${student.seat}<br>;
+}
+
+document.getElementById("seat2").innerHTML = textTwo;
+
+
+// 5. Display listThree
+let textThree = "";
+
+for (let i = 0; i < listThree.length; i++) {
+  let student = listThree[i];
+
+  textThree += ${student.name} - ${student.frequency} - ${student.seat}<br>;
+}
+
+document.getElementById("seat3").innerHTML = textThree;
+
+
+
+</script>
+
+</body>
+</html>
