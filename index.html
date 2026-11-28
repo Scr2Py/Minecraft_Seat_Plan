@@ -24,15 +24,17 @@ let listThree = [];
 // 2. Process students
 for (let i = 0; i < students.length; i++) {
   let student = students[i];
-  if (student.frequency === "13") {
-  	student.seat = 1;
-    listOne.push(student);
-  } else if (student.frequency === "24") {
-    student.seat = 2;
-    listTwo.push(student);
-  } else if (student.frequency === "every") {
-    student.seat = 3;
-    listThree.push(student);
+  if (student.day === "Saturday" && student.time === "10:00") {
+    if (student.frequency === "13") {
+      student.seat = 1;
+      listOne.push(student);
+    } else if (student.frequency === "24") {
+      student.seat = 2;
+      listTwo.push(student);
+    } else if (student.frequency === "every") {
+      student.seat = 3;
+      listThree.push(student);
+    }
   }
 }
 
