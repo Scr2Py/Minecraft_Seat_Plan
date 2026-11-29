@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Page Title</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Style the body */
+body {
+  font-family: Arial;
+  margin: 0;
+}
+
+/* Header/Logo Title */
+.header {
+  padding: 10px;
+  text-align: center;
+  background: #1abc9c;
+  color: white;
+  font-size: 10px;
+}
+
+/* Page Content */
+.content {padding:20px;}
+
+.title{
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: #111827;
+  }
+
+#pc05 {
+  position: absolute;
+  top: 120px;
+  right: 240px;
+  width: 200px;
+  height: 100px;
+  border: 3px solid blue;
+  padding: 5px;
+}
+
+#pc06 {
+  position: absolute;
+  top: 120px;
+  right: 20px;
+  width: 200px;
+  height: 100px;
+  border: 3px solid red;
+  padding: 5px;
+}
+
+
+</style>
+<body>
+
+<div class="header">
+<h1>マイクラの座標表</h1>
+  <p>My supercool header</p>
+</div>
+
+
+<div id="pc05">xxxxx</div>
+
+<div id="pc06"><span class="title">PC06</span>
+<div><b>毎週: </b><span id="pc0610ew"></span></div>
+<div><b>Sat1: </b><span id="pc061013"></span></div>
+<div><b>Sat2: </b><span id="pc061024"></span></div>
+
+</div>
+
+<script>
+ const students = [ 
+   { name: "Hana", seat: "na", day: "Saturday", time: "10:00", frequency: "every" }, 
+   { name: "Taro", seat: "na", day: "Saturday", time: "11:00", frequency: "13" }, 
+   { name: "Yuki", seat: "na", day: "Saturday", time: "11:00", frequency: "24" }, 
+
+   { name: "Ken", seat: "na", day: "Saturday", time: "13:00", frequency: "13" }, 
+   { name: "Mika", seat: "na", day: "Saturday", time: "13:00", frequency: "24" }, 
+   { name: "Ren", seat: "na", day: "Saturday", time: "13:00", frequency: "every" } 
+ ];
+
+// 1. Empty arrays
+let listpc0610ew = [];
+let listpc061013 = [];
+let listpc061024 = [];
+
+
+// 2. Process students
+for (let i = 0; i < students.length; i++) {
+  let student = students[i];
+  if (student.day === "Saturday" && student.time === "10:00") {
+    if (student.frequency === "13") {
+      student.seat = "pc061013";
+      listpc061013.push(student);
+    } else if (student.frequency === "24") {
+      student.seat = "pc061024";
+      listpc061024.push(student);
+    } else if (student.frequency === "every") {
+      student.seat = "pc0610ew";
+      listpc0610ew.push(student);
+    }
+  }
+}
+
+// 3. Display textpc061013
+let textpc061013 = "";
+for (let i = 0; i < listpc061013.length; i++) {
+  let student = listpc061013[i];
+  textpc061013 += `${student.name} - ${student.frequency} - ${student.seat}<br>`;
+}
+document.getElementById("pc061013").innerHTML = textpc061013;
+
+let textpc061024 = "";
+for (let i = 0; i < listpc061024.length; i++) {
+  let student = listpc061024[i];
+  textpc061024 += `${student.name} - ${student.frequency} - ${student.seat}<br>`;
+}
+document.getElementById("pc061024").innerHTML = textpc061024;
+
+
+</script>
+
+</body>
+</html>
