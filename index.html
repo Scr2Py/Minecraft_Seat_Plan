@@ -1,112 +1,189 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
+
 <head>
-<title>Page Title</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-/* Style the body */
-body {
-  font-family: Arial;
-  margin: 0;
-}
+    <title>マイクラの座標表</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        /* Style the body */
+        body {
+            font-family: Arial;
+            margin: 0;
+        }
 
-/* Header/Logo Title */
-.header {
-  padding: 10px;
-  text-align: center;
-  background: #1abc9c;
-  color: white;
-  font-size: 10px;
-}
+        /* Header/Logo Title */
+        .header {
+            padding: 10px;
+            text-align: center;
+            background: #1abc9c;
+            color: white;
+            font-weight: 900;
+            font-size: 1rem;
+        }
 
-/* Page Content */
-.content {padding:20px;}
+        /* Page Content */
+        .content {
+            padding: 20px;
+        }
 
-.title{
-  font-weight: 700;
-  font-size: 1.25rem;
-  text-decoration: none;
-  color: #111827;
-  }
+        .title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-decoration: none;
+            color: #db0000;
+        }
 
+        #pc01 {
+            position: absolute;
+            bottom: 20px;
+            right: 860px;
+            width: 250px;
+            height: 200px;
+            border: 3px solid blue;
+            padding: 5px;
+            box-sizing: border-box;
+        }
 
+        #pc02 {
+            position: absolute;
+            bottom: 20px;
+            right: 580px;
+            width: 250px;
+            height: 200px;
+            border: 3px solid blue;
+            padding: 5px;
+            box-sizing: border-box;
+        }
 
+        #pc03 {
+            position: absolute;
+            bottom: 20px;
+            right: 300px;
+            width: 250px;
+            height: 200px;
+            border: 3px solid blue;
+            padding: 5px;
+            box-sizing: border-box;
+        }
 
+        #pc04 {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 250px;
+            height: 200px;
+            border: 3px solid blue;
+            padding: 5px;
+            box-sizing: border-box;
+        }
 
-#pc04 {
-  position: absolute;
-  bottom: 120px;
-  right: 20px;
-  width: 200px;
-  height: 100px;
-  border: 3px solid blue;
-  padding: 5px;
-}
- 
-#pc05 {
-  position: absolute;
-  top: 120px;
-  right: 240px;
-  width: 200px;
-  height: 100px;
-  border: 3px solid blue;
-  padding: 5px;
-}
+        #pc05 {
+            position: absolute;
+            top: 120px;
+            right: 300px;
+            width: 250px;
+            height: 200px;
+            border: 3px solid blue;
+            padding: 5px;
+            box-sizing: border-box;
+        }
 
-#pc06 {
-  position: absolute;
-  top: 120px;
-  right: 20px;
-  width: 200px;
-  height: 100px;
-  border: 3px solid red;
-  padding: 5px;
-}
+        #pc06 {
+            position: absolute;
+            top: 120px;
+            right: 20px;
+            width: 250px;
+            height: 200px;
+            border: 3px solid blue;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
 
-
-</style>
 <body>
 
-<div class="header">
-<h1>マイクラの座標表</h1>
-  <p>My supercool header</p>
-</div>
-<div id="pc04">xxaaaaxxx</div>
+    <div class="header">
+        <h1>マイクラの座標表 [西校 水曜日・土曜日]</h1>
+    </div>
+    <div id="pcContainer"></div>
 
-<div id="pc05">
- <div><b>毎週: </b><span id="pc0510ew"></span></div>
-<div><b>Sat1: </b><span id="pc051113"></span></div>
-<div><b>Sat2: </b><span id="pc051124"></span></div> 
-</div>
+    <script>
+        const pcContainer = document.getElementById("pcContainer");
 
-<div id="pc06"><span class="title">PC06</span>
-<div><b>毎週: </b><span id="pc0610ew"></span></div>
-<div><b>Sat1: </b><span id="pc061113"></span></div>
-<div><b>Sat2: </b><span id="pc061124"></span></div>
-</div>
+        // Anzahl der PCs
+        const pcCount = 6;
 
-<script>
- const students = [ 
-   { name: "Hana", seat: "pc0510ew", day: "Saturday", time: "10:00", frequency: "every" }, 
-   { name: "Taro", seat: "pc051113", day: "Saturday", time: "11:00", frequency: "13" }, 
-   { name: "Yuki", seat: "pc051124", day: "Saturday", time: "11:00", frequency: "24" }, 
-   
-   { name: "Ren", seat: "pc0610ew", day: "Saturday", time: "13:00", frequency: "every" } ,
-   { name: "Ken", seat: "pc061113", day: "Saturday", time: "13:00", frequency: "13" }, 
-   { name: "Mika", seat: "pc061124", day: "Saturday", time: "13:00", frequency: "24" }, 
+        // Termine
+        const schedules = [
+            { label: "毎土[10:00]", id: "Sat10ew" },
+            { label: "Sat1[11:00]", id: "Sat1113" },
+            { label: "Sat2[11:00]", id: "Sat1124" },
+            { label: "毎水[17:00]", id: "Wed17ew" },
+            { label: "Wed1[18:00]", id: "Wed1813" },
+            { label: "Wed2[18:00]", id: "Wed1824" }
+        ];
 
- ];
+        // PCs erstellen
+        for (let i = 1; i <= pcCount; i++) {
 
-// 2. Assign Students to PC's
-for (let i = 0; i < students.length; i++) {
-  let student = students[i];
-  let studentInfos = "";
-	studentInfos += `${student.name} <small>- ${student.frequency} - ${student.seat}</small><br>`;
- document.getElementById(student.seat).innerHTML = studentInfos;
-  }
+            const pcNumber = String(i).padStart(2, "0");
 
-</script>
+            let html = `
+            <div id="pc${pcNumber}">
+            <span class="title">PC${pcNumber}</span>
+            <hr>
+        `;
+
+            // Termine erstellen
+            for (let j = 0; j < schedules.length; j++) {
+
+                html += `
+            <div>
+                <b>${schedules[j].label}:</b>
+                <span id="pc${pcNumber}${schedules[j].id}"></span>
+            </div>
+            `;
+
+                // Trennlinie nach Samstag
+                if (j === 2) {
+                    html += "<hr>";
+                }
+
+            }
+
+            html += "</div>";
+
+            pcContainer.innerHTML += html;
+
+        }
+
+
+        const students = [
+            { name: "Rin", seat: "pc03Sat1124", day: "Saturday", time: "11:00", frequency: "24" },
+            { name: "Haruma", seat: "pc06Sat1124", day: "Saturday", time: "11:00", frequency: "24" },
+            { name: "Kyoshiro", seat: "pc03Sat10ew", day: "Saturday", time: "10:00", frequency: "every" },
+            { name: "Ito", seat: "pc03Sat1113", day: "Saturday", time: "11:00", frequency: "13" },
+            { name: "Hayato", seat: "pc04Sat1113", day: "Saturday", time: "11:00", frequency: "13" },
+
+            { name: "Marina", seat: "pc02Wed1824", day: "Wednesday", time: "18:00", frequency: "24" },
+            { name: "Noriaki", seat: "pc05Wed1813", day: "Wednesday", time: "18:00", frequency: "13" },
+            { name: "Aito", seat: "pc03Wed1824", day: "Wednesday", time: "18:00", frequency: "24" },
+            { name: "Rento", seat: "pc05Wed1824", day: "Wednesday", time: "18:00", frequency: "24" },
+            { name: "Kohei", seat: "pc03Wed1813", day: "Wednesday", time: "18:00", frequency: "13" }
+        ];
+
+        // 2. Assign Students to PC's
+        for (let i = 0; i < students.length; i++) {
+            let student = students[i];
+            let studentInfos = "";
+            studentInfos += `${student.name} <small style="font-size: 8px;">[${student.seat}]</small>`;
+            document.getElementById(student.seat).innerHTML = studentInfos;
+        }
+
+    </script>
 
 </body>
+
 </html>
