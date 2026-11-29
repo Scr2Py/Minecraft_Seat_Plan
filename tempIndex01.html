@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Page Title</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Style the body */
+body {
+  font-family: Arial;
+  margin: 0;
+}
+
+/* Header/Logo Title */
+.header {
+  padding: 10px;
+  text-align: center;
+  background: #1abc9c;
+  color: white;
+  font-size: 10px;
+}
+
+/* Page Content */
+.content {padding:20px;}
+
+.title{
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: #111827;
+  }
+
+
+
+
+
+#pc04 {
+  position: absolute;
+  bottom: 120px;
+  right: 20px;
+  width: 200px;
+  height: 100px;
+  border: 3px solid blue;
+  padding: 5px;
+}
+ 
+#pc05 {
+  position: absolute;
+  top: 120px;
+  right: 240px;
+  width: 200px;
+  height: 100px;
+  border: 3px solid blue;
+  padding: 5px;
+}
+
+#pc06 {
+  position: absolute;
+  top: 120px;
+  right: 20px;
+  width: 200px;
+  height: 100px;
+  border: 3px solid red;
+  padding: 5px;
+}
+
+
+</style>
+<body>
+
+<div class="header">
+<h1>マイクラの座標表</h1>
+  <p>My supercool header</p>
+</div>
+<div id="pc04">xxaaaaxxx</div>
+
+<div id="pc05">
+ <div><b>毎週: </b><span id="pc0510ew"></span></div>
+<div><b>Sat1: </b><span id="pc051113"></span></div>
+<div><b>Sat2: </b><span id="pc051124"></span></div> 
+</div>
+
+<div id="pc06"><span class="title">PC06</span>
+<div><b>毎週: </b><span id="pc0610ew"></span></div>
+<div><b>Sat1: </b><span id="pc061113"></span></div>
+<div><b>Sat2: </b><span id="pc061124"></span></div>
+</div>
+
+<script>
+ const students = [ 
+   { name: "Hana", seat: "pc0510ew", day: "Saturday", time: "10:00", frequency: "every" }, 
+   { name: "Taro", seat: "pc051113", day: "Saturday", time: "11:00", frequency: "13" }, 
+   { name: "Yuki", seat: "pc051124", day: "Saturday", time: "11:00", frequency: "24" }, 
+   
+   { name: "Ren", seat: "pc0610ew", day: "Saturday", time: "13:00", frequency: "every" } ,
+   { name: "Ken", seat: "pc061113", day: "Saturday", time: "13:00", frequency: "13" }, 
+   { name: "Mika", seat: "pc061124", day: "Saturday", time: "13:00", frequency: "24" }, 
+
+ ];
+
+// 2. Assign Students to PC's
+for (let i = 0; i < students.length; i++) {
+  let student = students[i];
+  let studentInfos = "";
+	studentInfos += `${student.name} <small>- ${student.frequency} - ${student.seat}</small><br>`;
+ document.getElementById(student.seat).innerHTML = studentInfos;
+  }
+
+</script>
+
+</body>
+</html>
